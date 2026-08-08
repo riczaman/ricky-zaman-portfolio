@@ -1,0 +1,25 @@
+name: CI
+
+# Deployment is handled by Vercel's GitHub integration, which builds and
+# ships every push on its own. This workflow only guards quality, so it
+# needs no secrets and nothing here can block a deploy.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run build
