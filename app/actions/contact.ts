@@ -30,8 +30,8 @@ export async function submitContactForm(
   // TODO: wire to Resend once RESEND_API_KEY is configured.
   // const resend = new Resend(process.env.RESEND_API_KEY);
   // await resend.emails.send({
-  //   from: "Portfolio <noreply@rickyzaman.dev>",
-  //   to: "hello@rickyzaman.dev",
+  //   from: "Portfolio <noreply@rickyzaman.com>",
+  //   to: "ricky.zaman@outlook.com",
   //   subject: `Portfolio contact from ${name}`,
   //   text: `From: ${name} <${email}>\n\n${message}`,
   // });

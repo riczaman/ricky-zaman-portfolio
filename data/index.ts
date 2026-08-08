@@ -327,7 +327,7 @@ export const techMarqueeItems: string[] = [
 export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: "https://linkedin.com/in/ricky-zaman", icon: "linkedin" },
   { label: "GitHub", href: "https://github.com/ricky-zaman", icon: "github" },
-  { label: "Email", href: "mailto:hello@rickyzaman.dev", icon: "mail" },
+  { label: "Email", href: "mailto:ricky.zaman@outlook.com", icon: "mail" },
 ];
 
 export const travelDestinations: TravelDestination[] = [

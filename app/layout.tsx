@@ -34,7 +34,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#person`,
       name: "Ricky Zaman",
       url: SITE_URL,
-      image: `${SITE_URL}/images/ricky-zaman.jpg`,
+      image: `${SITE_URL}/images/og-image.png`,
       jobTitle: "Engineering Manager",
       knowsAbout: [
         "Engineering Leadership",

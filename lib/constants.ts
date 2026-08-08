@@ -1,4 +1,4 @@
-export const SITE_URL = "https://rickyzaman.dev";
+export const SITE_URL = "https://rickyzaman.com";
 
 export const SOCIAL_LINKS = {
   linkedin: "https://linkedin.com/in/ricky-zaman",
