@@ -7,60 +7,42 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
+  location: string;
   period: string;
   summary: string;
-  impact: string;
   achievements: string[];
   tech: string[];
-  accent: "violet" | "blue" | "emerald" | "amber" | "rose";
 }
 
-export interface Project {
+/** Case-study shape: problem, ownership, what was built, what changed. */
+export interface CaseStudy {
   id: string;
   title: string;
   category: string;
-  impact: string;
-  challenge: string;
+  problem: string;
+  role: string;
   solution: string;
+  outcomes: string[];
   tech: string[];
-  gradient: string;
+  image: string;
+  imageAlt: string;
 }
 
 export type SkillCategory =
-  | "Leadership"
-  | "Architecture"
-  | "AI"
-  | "Cloud"
-  | "Security"
-  | "Development"
-  | "DevOps"
-  | "Data";
+  | "Product and delivery"
+  | "AI and generative AI"
+  | "Cloud and data"
+  | "Engineering"
+  | "DevSecOps and observability";
 
-export interface Skill {
-  name: string;
+export interface SkillGroup {
   category: SkillCategory;
-  level: number;
+  items: string[];
 }
 
-export interface PhilosophyPillar {
-  title: string;
-  description: string;
-  icon: string;
-}
-
-export interface Stat {
-  value: string;
+export interface Credential {
   label: string;
-}
-
-export interface TravelDestination {
-  id: string;
-  city: string;
-  country: string;
-  countryCode: string;
-  blurb: string;
-  image: string;
-  accent: string;
+  detail: string;
 }
 
 export interface SocialLink {

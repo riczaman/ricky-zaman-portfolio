@@ -1,415 +1,303 @@
 import type {
+  CaseStudy,
+  Credential,
   Experience,
   NavItem,
-  PhilosophyPillar,
-  Project,
-  Skill,
+  SkillGroup,
   SocialLink,
-  Stat,
-  TravelDestination,
 } from "@/types";
+
+/*
+  Everything here comes from Ricky_Zaman_Resume_v3. If a number is not in
+  the resume it does not belong on the site: the site is the longer
+  version of the resume, never a stronger one.
+*/
 
 export const navItems: NavItem[] = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Travel", href: "#travel" },
-];
-
-export const heroStats: Stat[] = [
-  { value: "7+", label: "Years in tech" },
-  { value: "$2M+", label: "Annual savings driven" },
-  { value: "3×", label: "Deployment velocity" },
-  { value: "12+", label: "Engineers led" },
+  { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
 ];
 
 export const experiences: Experience[] = [
   {
-    id: "engineering-manager",
-    role: "Engineering Manager",
-    company: "TD Bank",
+    id: "managing-engineer",
+    role: "Managing Engineer (Engineering Manager)",
+    company: "TD Bank Group",
+    location: "Toronto, ON",
     period: "Dec 2025 - Present",
     summary:
-      "Lead 3 squads of 12+ engineers building the bank's AI automation and cloud platform strategy.",
-    impact: "$2M+ in annual savings · 3× deployment velocity · 100% retention",
+      "Lead a team of 9 engineers across the bank's enterprise procurement platforms, and act as product owner for the roadmap they deliver.",
     achievements: [
-      "Built and scaled a Generative AI automation platform now used across 6 business lines",
-      "Grew 6 engineers into senior-level contributors with zero regretted attrition",
-      "Cut release cycle time by two-thirds through CI/CD and platform investments",
-      "Received multiple Legendary Awards for cross-org impact and delivery",
+      "Lead a team of 9 engineers across the bank's enterprise procurement platforms, covering hiring, performance, technical direction, and quarterly roadmap",
+      "Serve as product owner for the bank's first Azure-based real-time procurement data pipeline, carrying it from problem framing and backlog through delivery and adoption",
+      "Shipped a cloud-native intake platform on React and Azure in under 2 months, retiring a legacy low-code system that had become a support burden",
+      "Launched conversational intake on Azure OpenAI (GPT-4) and Azure AI Search that walks requesters through a submission instead of leaving them to interpret a form",
+      "Closed 70+ security and audit findings across the procurement portfolio with no production disruption, and set the vulnerability triage process the team runs today",
     ],
-    tech: ["GenAI", "Kubernetes", "Azure", "Terraform", "React", "Python"],
-    accent: "violet",
+    tech: ["Azure OpenAI", "Azure AI Search", "React", "Azure Data Factory"],
   },
   {
-    id: "devsecops-engineer",
-    role: "DevSecOps Engineer",
-    company: "TD Bank",
+    id: "senior-devsecops",
+    role: "Senior DevSecOps Engineer",
+    company: "TD Securities",
+    location: "Toronto, ON",
     period: "Aug 2024 - Dec 2025",
     summary:
-      "Owned security and reliability for the bank's CI/CD backbone across 50+ pipelines.",
-    impact: "70% faster MTTD · 25 services containerized · zero-trust rollout",
+      "Owned the CI/CD backbone and the security reviews that strategic platforms had to clear before they could ship.",
     achievements: [
-      "Designed and hardened 50+ CI/CD pipelines under a zero-trust security model",
-      "Containerized 25 legacy services and migrated them onto Kubernetes",
-      "Improved mean time to detect security incidents by 70%",
-      "Partnered with compliance to pass every regulatory audit with zero findings",
+      "Designed the CI/CD automation that carries 300+ microservice deployments a month, replacing a release path that ran on manual steps and tribal knowledge",
+      "Led security architecture reviews and risk assessments for 3 strategic banking platforms, including the firm's Generative AI Sandbox, and cleared each through OSFI and enterprise security requirements",
+      "Owned the rebuild of TD Gigs, an internal talent marketplace, from Angular to React with a migration to GCP, resolving the governance findings that had stalled further investment",
     ],
-    tech: ["Kubernetes", "Azure DevOps", "Terraform", "Splunk", "SonarQube"],
-    accent: "emerald",
+    tech: ["Azure DevOps", "GCP", "React", "OSFI", "SAST/DAST"],
   },
   {
-    id: "infrastructure-analyst",
-    role: "Associate Engineer II",
-    company: "TD Bank",
+    id: "full-stack-solutions",
+    role: "Full Stack Solutions Engineer",
+    company: "TD Securities",
+    location: "Toronto, ON",
     period: "Jul 2022 - Aug 2024",
     summary:
-      "Architected multi-region Azure infrastructure supporting critical banking workloads.",
-    impact: "$800K saved · 15+ successful migrations",
+      "Automated the manual work out of enterprise security operations and moved the platform off legacy infrastructure.",
     achievements: [
-      "Led 15+ infrastructure migrations to a multi-region Azure footprint",
-      "Identified and eliminated redundant infrastructure spend, saving $800K annually",
-      "Built the foundation for the platform team's future automation work",
+      "Cut 8,600+ hours of annual manual effort by automating enterprise security processes that several teams had been running by hand",
+      "Architected the move off legacy infrastructure to VMware Cloud (VMC2), delivering an active-active platform with high availability and disaster recovery 8 months ahead of schedule while the user base grew 50%",
+      "Built 20+ Splunk dashboards now used by every payments application team, which moved the group from reacting to incidents to catching them early",
+      "Delivered 5 unattended UiPath automations that took manual, error-prone steps out of daily operations",
     ],
-    tech: ["Azure", "PowerShell", "ARM Templates", "Networking"],
-    accent: "blue",
+    tech: ["VMware Cloud", "Splunk", "UiPath", "PowerShell"],
   },
   {
-    id: "fullstack-developer",
-    role: "Associate Developer",
-    company: "TD Bank",
+    id: "associate-developer",
+    role: "Associate Software Developer",
+    company: "TD",
+    location: "Toronto, ON",
     period: "Jun 2020 - Jul 2022",
     summary:
-      "Shipped customer-facing banking features, promoted in 18 months, the fastest track on record.",
-    impact: "5,000+ daily active users · fastest promotion on record",
+      "Built customer and internal products across web and mobile under banking security and privacy requirements.",
     achievements: [
-      "Built and shipped features for a digital banking platform used by 5,000+ daily users",
-      "Promoted from Developer to Associate in 18 months, the fastest path on the team",
-      "Worked across React, Angular, and Java services in a regulated environment",
+      "Built the Early Talent Portal in TD Gigs (Angular, Node.js) to match associates to rotations, replacing a document-driven process and cutting matching time 50% while improving placement accuracy 20%",
+      "Engineered mobile payments applications in React and Android from design through testing and production release, under banking security and privacy requirements",
+      "Ran daily Blue Prism deployments for high-stakes automated processes and reduced deployment-related incidents 30%",
     ],
-    tech: ["React", "Angular", "Java", "SQL Server"],
-    accent: "amber",
+    tech: ["Angular", "Node.js", "React", "Android", "Blue Prism"],
   },
   {
-    id: "palomino-fullstack",
+    id: "palomino",
     role: "Full Stack Developer",
     company: "Palomino Systems Inc.",
+    location: "Toronto, ON",
     period: "Apr 2019 - Sep 2019",
     summary:
-      "Delivered end-to-end web applications for five clients, from requirements through production deployment.",
-    impact: "5 client launches · +30% organic traffic",
+      "Delivered client web applications end to end, from requirements through production.",
     achievements: [
-      "Shipped five client web applications from requirements through production deployment",
-      "Increased organic traffic by 30% through SEO work and front-end performance tuning",
-      "Ran load testing and scaled hosting infrastructure to keep applications responsive under growth",
+      "Delivered web applications end to end for 5 clients, from requirements through production, building custom features on Laravel",
+      "Grew organic traffic 30% across client sites through SEO fixes and front-end performance work",
+      "Reworked database schemas and Eloquent queries, then load tested hosting infrastructure so applications stayed responsive as traffic grew",
     ],
-    tech: ["JavaScript", "Node.js", "SEO", "Performance"],
-    accent: "emerald",
+    tech: ["Laravel", "PHP", "MySQL", "SEO"],
   },
   {
-    id: "otbs-web-developer",
-    role: "Web Developer",
+    id: "treasury-board",
+    role: "Software Developer and QA Analyst",
     company: "Ontario Treasury Board Secretariat",
-    period: "Aug 2018 - Jan 2019",
+    location: "Oshawa, ON",
+    period: "Aug 2018 - Feb 2019",
     summary:
-      "Built an ASP.NET MVC application to track and report file transmission errors across government systems.",
-    impact: "Streamlined weekly CRM releases",
+      "Built and tested government data-interchange systems, and introduced the QA practice around their releases.",
     achievements: [
-      "Built an ASP.NET MVC application to track and report file transmission errors across government systems",
-      "Led release testing and introduced QA practices that streamlined weekly CRM deployments",
+      "Built and maintained components of a government Electronic Data Interchange application in .NET, covering design, development, and deployment of the features that moved data between systems",
+      "Built an ASP.NET MVC application that tracked and reported file transmission errors, replacing manual error triage",
+      "Introduced QA and release-testing practices that streamlined weekly CRM deployments, and ran defect logging and test-case distribution through SharePoint",
     ],
-    tech: ["ASP.NET MVC", "C#", "SQL"],
-    accent: "blue",
-  },
-  {
-    id: "healthcare-professional",
-    role: "Healthcare Professional",
-    company: "Princess Margaret Cancer Centre",
-    period: "Apr 2015 - Nov 2016",
-    summary:
-      "Delivered radiation therapy and pharmacy care where precision and zero-defect work are non-negotiable.",
-    impact: "Zero-defect foundation carried into every engineering role since",
-    achievements: [
-      "Delivered precision radiation therapy treatment plans for cancer patients",
-      "Practiced pharmacy operations requiring exact, error-free execution under pressure",
-      "Built the human-centered, zero-defect mindset that now shapes how I lead engineering teams",
-    ],
-    tech: ["Patient Care", "Precision Operations", "Regulatory Compliance"],
-    accent: "rose",
+    tech: [".NET", "ASP.NET MVC", "SQL", "SharePoint"],
   },
 ];
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
-    id: "enterprise-ai-platform",
-    title: "Enterprise AI Automation Platform",
-    category: "AI / Platform Engineering",
-    impact: "10,000+ staff hours saved annually",
-    challenge:
-      "Manual, repetitive operations work across business lines was consuming thousands of staff hours and slowing the bank's ability to respond to regulatory and market changes.",
+    id: "genai-intake",
+    title: "Conversational procurement intake",
+    category: "Generative AI",
+    problem:
+      "Requesters had to interpret a long procurement form on their own. Submissions came in incomplete, and procurement staff spent their time chasing corrections instead of sourcing.",
+    role: "Product owner and engineering manager. I framed the problem, owned the backlog, and led the team that built it.",
     solution:
-      "I designed the platform and led the team that built it: a Generative AI automation layer combining LLMs with UiPath and Alteryx, giving non-technical teams a self-service way to automate document-heavy workflows.",
-    tech: ["GenAI", "UiPath", "Alteryx", "Azure OpenAI", "Python"],
-    gradient: "from-violet-500 to-indigo-500",
+      "Conversational intake on Azure OpenAI (GPT-4) and Azure AI Search that walks a requester through a submission and asks for what is missing, rather than leaving them to decode a form.",
+    outcomes: [
+      "In production in under 2 months",
+      "Better submission quality and less rework for procurement staff",
+    ],
+    tech: ["Azure OpenAI (GPT-4)", "Azure AI Search", "RAG", "Azure"],
+    image: "/images/projects/ai-platform.jpg",
+    imageAlt: "Macro photograph of a circuit board",
+  },
+  {
+    id: "procurement-data-platform",
+    title: "Real-time procurement data platform",
+    category: "Data platform",
+    problem:
+      "Procurement reporting was assembled by hand. By the time a number reached finance or sourcing it was already stale, so decisions were made against last month's picture.",
+    role: "Product owner for the bank's first Azure-based real-time procurement data pipeline, from problem framing and backlog through delivery and adoption.",
+    solution:
+      "An Azure data pipeline that replaced manual legacy reporting with numbers finance and sourcing can act on the same day.",
+    outcomes: [
+      "First Azure-based real-time procurement data platform at the bank",
+      "Replaced a manual legacy reporting process",
+    ],
+    tech: ["Azure Data Factory", "Azure SQL", "Azure", "Power BI"],
+    image: "/images/projects/process-automation.jpg",
+    imageAlt: "Analytics dashboard on a screen",
   },
   {
     id: "cloud-modernization",
-    title: "Cloud Modernization at Scale",
-    category: "Cloud Architecture",
-    impact: "$2M+ saved · 3× deployment velocity",
-    challenge:
-      "Legacy on-prem infrastructure across 40+ services was expensive to run and slow to ship, creating risk for a regulated banking environment.",
+    title: "Legacy to VMware Cloud migration",
+    category: "Cloud modernization",
+    problem:
+      "The platform ran on legacy infrastructure that could not offer real high availability or disaster recovery, while its user base kept growing.",
+    role: "Architected the migration and drove it through delivery.",
     solution:
-      "I led the migration of 40+ services to a modern Azure cloud footprint with infrastructure-as-code, cutting run costs and tripling how fast teams could ship safely.",
-    tech: ["Azure", "Kubernetes", "Terraform", "GitHub Actions"],
-    gradient: "from-cyan-500 to-blue-500",
+      "A move to VMware Cloud (VMC2) as an active-active platform with high availability and disaster recovery built in.",
+    outcomes: [
+      "Delivered 8 months ahead of schedule",
+      "Absorbed 50% user growth on the new platform",
+    ],
+    tech: ["VMware Cloud (VMC2)", "Active-active", "HA/DR"],
+    image: "/images/projects/cloud-modernization.jpg",
+    imageAlt: "Server racks in a data centre",
   },
   {
-    id: "devsecops-transformation",
-    title: "DevSecOps Transformation",
-    category: "Security / Platform",
-    impact: "70% faster MTTD · 100% compliance",
-    challenge:
-      "A 200-person engineering org needed security built into the pipeline, not bolted on after the fact, without slowing delivery.",
+    id: "devsecops",
+    title: "CI/CD and security automation",
+    category: "DevSecOps",
+    problem:
+      "Releases depended on manual steps and tribal knowledge, and enterprise security processes were being run by hand across several teams.",
+    role: "Designed the automation and led the security architecture reviews.",
     solution:
-      "I designed and rolled out a zero-trust DevSecOps model across the organization, embedding automated security scanning and policy checks directly into CI/CD.",
-    tech: ["Zero Trust", "SonarQube", "Splunk", "Azure DevOps"],
-    gradient: "from-emerald-500 to-teal-500",
-  },
-  {
-    id: "digital-banking-platform",
-    title: "Digital Banking Platform",
-    category: "Full Stack Engineering",
-    impact: "Millions of users · 99.99% uptime",
-    challenge:
-      "The bank needed a digital banking experience that was accessible, reliable, and able to scale to millions of users without compromising on compliance.",
-    solution:
-      "I built and operated core features of the platform to WCAG 2.1 AA accessibility standards, sustaining 99.99% uptime in production.",
-    tech: ["React", "Angular", "Java", "WCAG 2.1 AA"],
-    gradient: "from-amber-500 to-orange-500",
-  },
-  {
-    id: "intelligent-process-automation",
-    title: "Intelligent Process Automation",
-    category: "Automation",
-    impact: "50+ workflows · 8,000 hours saved per year",
-    challenge:
-      "Operations teams were spending thousands of hours per year on document processing and data reconciliation tasks that followed predictable rules.",
-    solution:
-      "I built 50+ automated workflows using UiPath and Alteryx, freeing operations staff to focus on judgment-based work instead of repetitive processing.",
-    tech: ["UiPath", "Alteryx", "RPA", "SQL"],
-    gradient: "from-pink-500 to-rose-500",
+      "CI/CD automation that carries the deployment path end to end, plus automation of the enterprise security processes around it.",
+    outcomes: [
+      "300+ microservice deployments a month",
+      "8,600+ hours of annual manual effort removed",
+      "70+ security and audit findings closed with no production disruption",
+    ],
+    tech: ["Azure DevOps", "Jenkins", "Splunk", "SAST/DAST"],
+    image: "/images/projects/devsecops.jpg",
+    imageAlt: "Padlock resting on a backlit keyboard",
   },
 ];
 
-export const skills: Skill[] = [
-  { name: "Engineering Leadership", category: "Leadership", level: 95 },
-  { name: "Cross-functional Influence", category: "Leadership", level: 92 },
-  { name: "Mentorship & Coaching", category: "Leadership", level: 93 },
-  { name: "Stakeholder Communication", category: "Leadership", level: 90 },
-
-  { name: "Cloud Architecture", category: "Architecture", level: 92 },
-  { name: "Microservices Design", category: "Architecture", level: 88 },
-  { name: "System Design", category: "Architecture", level: 90 },
-  { name: "Platform Strategy", category: "Architecture", level: 89 },
-
-  { name: "Generative AI / LLMs", category: "AI", level: 88 },
-  { name: "Azure OpenAI", category: "AI", level: 86 },
-  { name: "AI Platform Design", category: "AI", level: 87 },
-  { name: "Prompt Engineering", category: "AI", level: 85 },
-
-  { name: "Microsoft Azure", category: "Cloud", level: 93 },
-  { name: "Kubernetes", category: "Cloud", level: 90 },
-  { name: "Terraform", category: "Cloud", level: 88 },
-  { name: "Multi-region Architecture", category: "Cloud", level: 87 },
-
-  { name: "Zero Trust Security", category: "Security", level: 89 },
-  { name: "DevSecOps", category: "Security", level: 91 },
-  { name: "Compliance & Audit", category: "Security", level: 88 },
-  { name: "Vulnerability Management", category: "Security", level: 85 },
-
-  { name: "React / Next.js", category: "Development", level: 90 },
-  { name: "TypeScript", category: "Development", level: 88 },
-  { name: "Java", category: "Development", level: 84 },
-  { name: "Python", category: "Development", level: 86 },
-
-  { name: "CI/CD Pipelines", category: "DevOps", level: 92 },
-  { name: "GitHub Actions", category: "DevOps", level: 89 },
-  { name: "Observability", category: "DevOps", level: 87 },
-  { name: "Infrastructure as Code", category: "DevOps", level: 90 },
-
-  { name: "SQL & Data Modeling", category: "Data", level: 85 },
-  { name: "Alteryx", category: "Data", level: 83 },
-  { name: "Data Pipelines", category: "Data", level: 84 },
-  { name: "Analytics & Reporting", category: "Data", level: 82 },
+export const skillGroups: SkillGroup[] = [
+  {
+    category: "Product and delivery",
+    items: [
+      "Product ownership",
+      "Discovery",
+      "Roadmap planning",
+      "Backlog management",
+      "User stories and acceptance criteria",
+      "Prioritization (RICE, MoSCoW)",
+      "OKRs and KPI definition",
+      "Agile/Scrum",
+      "Kanban",
+      "Stakeholder management",
+      "Vendor management",
+      "Jira",
+      "Confluence",
+      "Azure DevOps Boards",
+    ],
+  },
+  {
+    category: "AI and generative AI",
+    items: [
+      "Azure OpenAI (GPT-4)",
+      "Azure AI Search",
+      "Retrieval-augmented generation",
+      "Embeddings and vector search",
+      "Prompt engineering",
+      "Conversational AI design",
+      "AI governance and responsible AI",
+      "GitHub Copilot",
+    ],
+  },
+  {
+    category: "Cloud and data",
+    items: [
+      "Azure (Data Factory, Functions, App Service, SQL, DevOps)",
+      "GCP",
+      "Terraform",
+      "Docker",
+      "Kubernetes",
+      "VMware Cloud (VMC2)",
+      "Azure SQL",
+      "MongoDB",
+      "MySQL",
+    ],
+  },
+  {
+    category: "Engineering",
+    items: [
+      "Python",
+      "C#/.NET",
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Angular",
+      "Node.js",
+      "SQL",
+      "PowerShell",
+      "REST APIs",
+      "Microservices",
+    ],
+  },
+  {
+    category: "DevSecOps and observability",
+    items: [
+      "GitHub Actions",
+      "Jenkins",
+      "TeamCity",
+      "Nexus",
+      "Splunk (ITSI)",
+      "Grafana",
+      "Prometheus",
+      "OWASP",
+      "SAST/DAST",
+      "Vulnerability management",
+      "Audit and OSFI remediation",
+    ],
+  },
 ];
 
-export const philosophyPillars: PhilosophyPillar[] = [
+export const certifications: Credential[] = [
   {
-    title: "People First Always",
-    description:
-      "Engineers do their best work when they feel safe, trusted, and challenged. Retention and growth follow.",
-    icon: "Users",
+    label: "Microsoft Certified",
+    detail: "Azure AI Fundamentals (AI-900), Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900)",
   },
   {
-    title: "Delivery with Craft",
-    description:
-      "Speed without quality is debt. I push teams to ship fast and ship right.",
-    icon: "Gauge",
-  },
-  {
-    title: "Architecture as Strategy",
-    description:
-      "Technical decisions are business decisions. I design systems that scale with the company's ambition.",
-    icon: "Network",
-  },
-  {
-    title: "Security by Design",
-    description:
-      "Security is a first-class requirement, not a phase. It's built into every pipeline from day one.",
-    icon: "ShieldCheck",
-  },
-  {
-    title: "AI-Augmented Engineering",
-    description:
-      "AI is a force multiplier for teams, not a replacement for judgment. I build platforms that prove it.",
-    icon: "Sparkles",
-  },
-  {
-    title: "Metrics-Driven Leadership",
-    description:
-      "If it isn't measured, it isn't managed. I lead with data and translate it into business outcomes.",
-    icon: "LineChart",
+    label: "Oracle Cloud Infrastructure",
+    detail: "Generative AI Professional, AI Foundations Associate",
   },
 ];
 
-export const targetRoles: string[] = [
-  "Senior Engineering Manager",
-  "Director of Engineering",
-  "Head of Engineering",
-  "Principal Engineer",
-  "Staff Engineer",
-  "AI Engineering Leader",
-  "VP Engineering (future)",
-];
-
-export const targetCompanies: string[] = [
-  "Google",
-  "OpenAI",
-  "NVIDIA",
-  "Microsoft",
-  "Meta",
-  "Shopify",
-  "Stripe",
-  "Databricks",
-  "Snowflake",
-  "Amazon",
-  "Atlassian",
-  "Confluent",
-  "Cloudflare",
-];
-
-export const techMarqueeItems: string[] = [
-  "Azure",
-  "Kubernetes",
-  "Terraform",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Python",
-  "GenAI / LLMs",
-  "GitHub Actions",
-  "Zero Trust",
-  "UiPath",
-  "Alteryx",
+export const education: Credential[] = [
+  { label: "York University", detail: "Certificate in DevOps, 2025" },
+  {
+    label: "Seneca Polytechnic",
+    detail: "Advanced Diploma, Computer Programming and Analysis, 2020",
+  },
+  {
+    label: "University of Toronto",
+    detail: "BSc, Medical Radiation Sciences, 2016",
+  },
+  {
+    label: "York University",
+    detail: "BSc (Honours), Biomedical Science, 2014",
+  },
 ];
 
 export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: "https://linkedin.com/in/ricky-zaman", icon: "linkedin" },
-  { label: "GitHub", href: "https://github.com/ricky-zaman", icon: "github" },
+  { label: "GitHub", href: "https://github.com/riczaman", icon: "github" },
   { label: "Email", href: "mailto:ricky.zaman@outlook.com", icon: "mail" },
-];
-
-export const travelDestinations: TravelDestination[] = [
-  {
-    id: "hong-kong",
-    city: "Hong Kong",
-    country: "Hong Kong",
-    countryCode: "HK",
-    blurb: "Skyline, ferries, and the densest views on earth.",
-    image: "/images/travel/hong-kong.jpg",
-    accent: "from-rose-500/40 to-amber-400/30",
-  },
-  {
-    id: "china",
-    city: "Beijing",
-    country: "China",
-    countryCode: "CN",
-    blurb: "The Great Wall and a few thousand years of history.",
-    image: "/images/travel/china.jpg",
-    accent: "from-red-500/40 to-amber-400/30",
-  },
-  {
-    id: "japan",
-    city: "Tokyo",
-    country: "Japan",
-    countryCode: "JP",
-    blurb: "Neon nights and temples in the same afternoon.",
-    image: "/images/travel/japan.jpg",
-    accent: "from-pink-500/40 to-violet-400/30",
-  },
-  {
-    id: "south-korea",
-    city: "Seoul",
-    country: "South Korea",
-    countryCode: "KR",
-    blurb: "Palaces by day, Han River by night.",
-    image: "/images/travel/south-korea.jpg",
-    accent: "from-sky-500/40 to-indigo-400/30",
-  },
-  {
-    id: "bangladesh",
-    city: "Dhaka",
-    country: "Bangladesh",
-    countryCode: "BD",
-    blurb: "Where my family's story starts.",
-    image: "/images/travel/bangladesh.jpg",
-    accent: "from-emerald-500/40 to-green-400/30",
-  },
-  {
-    id: "new-zealand",
-    city: "Queenstown",
-    country: "New Zealand",
-    countryCode: "NZ",
-    blurb: "Fjords, mountains, and zero straight lines.",
-    image: "/images/travel/new-zealand.jpg",
-    accent: "from-teal-500/40 to-emerald-400/30",
-  },
-  {
-    id: "australia",
-    city: "Sydney",
-    country: "Australia",
-    countryCode: "AU",
-    blurb: "Harbour views and an Opera House skyline.",
-    image: "/images/travel/australia.jpg",
-    accent: "from-blue-500/40 to-cyan-400/30",
-  },
-  {
-    id: "las-vegas",
-    city: "Las Vegas",
-    country: "United States",
-    countryCode: "US",
-    blurb: "The strip lit up like a circuit board.",
-    image: "/images/travel/las-vegas.jpg",
-    accent: "from-fuchsia-500/40 to-purple-400/30",
-  },
-  {
-    id: "new-york",
-    city: "New York City",
-    country: "United States",
-    countryCode: "US",
-    blurb: "The skyline that taught me to think bigger.",
-    image: "/images/travel/new-york.jpg",
-    accent: "from-indigo-500/40 to-blue-400/30",
-  },
 ];

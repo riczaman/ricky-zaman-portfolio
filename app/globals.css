@@ -11,10 +11,10 @@
 /* Dark ocean theme: `paper` stays the surface token, `ink` the
    foreground token; their values flipped to match the hero footage. */
 @theme {
-  --color-paper: #07131a;
-  --color-card: #0d1f28;
-  --color-ink: #e9f1f2;
-  --color-muted: #8fa3aa;
+  --color-paper: #000000;
+  --color-card: #101010;
+  --color-ink: #f2f2f2;
+  --color-muted: #8b8b8b;
   --color-teal: #00d5c8;
   --color-cobalt: #0e63ff;
   --color-amber: #ffc226;
@@ -27,10 +27,10 @@
 /* Light theme: same ink/paper token contract, values flipped.
    html[data-theme] is set pre-hydration by the inline script in layout.tsx. */
 html[data-theme="light"] {
-  --color-paper: #f4f7f8;
+  --color-paper: #f6f6f7;
   --color-card: #ffffff;
-  --color-ink: #10222b;
-  --color-muted: #5c7078;
+  --color-ink: #121212;
+  --color-muted: #6b6b6b;
   color-scheme: light;
 }
 
@@ -137,15 +137,6 @@ a {
     linear-gradient(color-mix(in oklab, var(--color-ink) 5%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 5%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
-}
-
-/* Script face for the surname in the hero. Needs extra line box and a
-   little left bearing because the capital Z carries a swash. */
-.font-script {
-  font-family: "Dancing Script", ui-rounded, cursive;
-  font-weight: 700;
-  line-height: 1.12;
-  padding-right: 0.06em;
 }
 
 /* ============ Glass navigation pill ============ */

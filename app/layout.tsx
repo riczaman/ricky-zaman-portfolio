@@ -6,21 +6,17 @@ import "./globals.css";
 export const metadata: Metadata = {
   ...createMetadata(),
   keywords: [
-    "Engineering Manager",
-    "Engineering Manager Toronto",
-    "Software Engineering Manager Canada",
-    "AI Engineering Manager",
-    "DevSecOps Leader",
-    "Cloud Engineering Manager",
-    "Technical Leader",
-    "Platform Engineering Manager",
-    "Azure Cloud Architect",
-    "Kubernetes Engineering",
-    "DevSecOps Engineer Canada",
-    "Generative AI Platform",
-    "Full Stack Engineering Manager",
     "Ricky Zaman",
-    "Ricky Zaman Engineering Manager",
+    "Engineering Manager Toronto",
+    "Technical Product Manager",
+    "Technical Product Owner",
+    "Technical Program Manager",
+    "AI Product Manager",
+    "Product Owner Toronto",
+    "Azure OpenAI",
+    "Generative AI platform",
+    "Cloud transformation",
+    "DevSecOps",
   ],
   authors: [{ name: "Ricky Zaman", url: SITE_URL }],
   robots: { index: true, follow: true },
@@ -35,13 +31,14 @@ const jsonLd = {
       name: "Ricky Zaman",
       url: SITE_URL,
       image: `${SITE_URL}/images/og-image.png`,
-      jobTitle: "Engineering Manager",
+      jobTitle: "Managing Engineer",
+      worksFor: { "@type": "Organization", name: "TD Bank Group" },
       knowsAbout: [
-        "Engineering Leadership",
-        "Cloud Architecture",
+        "Product ownership",
         "Generative AI",
+        "Azure",
+        "Cloud transformation",
         "DevSecOps",
-        "Kubernetes",
       ],
       address: {
         "@type": "PostalAddress",
@@ -90,7 +87,7 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- intentional: next/font requires build-time access to fonts.google.com, unavailable in this build sandbox. See README. */}
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <script

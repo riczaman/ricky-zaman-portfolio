@@ -1,57 +1,56 @@
-import {
-  Cloud,
-  Code2,
-  Database,
-  Network,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  Workflow,
-} from "lucide-react";
 import Fade from "@/components/gsap/Fade";
 import SplitHeading from "@/components/gsap/SplitHeading";
-import { skills } from "@/data";
-
-const categories = [
-  { name: "Leadership", icon: Users },
-  { name: "Architecture", icon: Network },
-  { name: "AI", icon: Sparkles },
-  { name: "Cloud", icon: Cloud },
-  { name: "Security", icon: ShieldCheck },
-  { name: "Development", icon: Code2 },
-  { name: "DevOps", icon: Workflow },
-  { name: "Data", icon: Database },
-];
+import { certifications, education, skillGroups } from "@/data";
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="px-5 py-28 md:px-8 md:py-40">
-      <SplitHeading className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-        What I bring to the table.
+    <section id="skills" className="mx-auto w-full max-w-6xl px-5 py-24 md:px-8 md:py-32">
+      <SplitHeading className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl">
+        Skills
       </SplitHeading>
 
-      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
-        {categories.map((category, i) => {
-          const Icon = category.icon;
-          const items = skills.filter((s) => s.category === category.name);
-          return (
-            <Fade key={category.name} delay={(i % 4) * 0.06}>
-              <div className="border-t border-ink/15 pt-5">
-                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink/55">
-                  <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
-                  {category.name}
-                </h3>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {items.map((skill) => (
-                    <span key={skill.name} className="chip">
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
+      <div className="mt-14 md:mt-16">
+        {skillGroups.map((group, i) => (
+          <Fade key={group.category} delay={Math.min(i * 0.04, 0.16)}>
+            <div className="grid grid-cols-1 gap-4 border-t border-ink/12 py-7 md:grid-cols-12 md:gap-8">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted md:col-span-3 md:pt-1">
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2 md:col-span-9">
+                {group.items.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
+                  </span>
+                ))}
               </div>
-            </Fade>
-          );
-        })}
+            </div>
+          </Fade>
+        ))}
+      </div>
+
+      <div className="mt-14 grid grid-cols-1 gap-10 border-t border-ink/12 pt-10 md:grid-cols-2 md:gap-16">
+        {[
+          ["Certifications", certifications],
+          ["Education", education],
+        ].map(([heading, list]) => (
+          <Fade key={heading as string}>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                {heading as string}
+              </h3>
+              <dl className="mt-5 divide-y divide-ink/10">
+                {(list as { label: string; detail: string }[]).map((item, i) => (
+                  <div key={`${item.label}-${i}`} className="py-4">
+                    <dt className="text-[15px] font-semibold">{item.label}</dt>
+                    <dd className="mt-1 text-[14px] leading-relaxed text-ink/60">
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Fade>
+        ))}
       </div>
     </section>
   );

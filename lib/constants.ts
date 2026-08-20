@@ -6,19 +6,14 @@ export const SOCIAL_LINKS = {
   email: "ricky.zaman@outlook.com",
 };
 
-export const RESUME_PATH = "/resume/ricky-zaman-resume.pdf";
+export const RESUME_PATH = "/resume/Ricky_Zaman_Resume.pdf";
 
 export const SECTION_IDS = [
   "hero",
   "about",
   "experience",
+  "work",
   "skills",
-  "projects",
-  "leadership",
-  "travel",
-  "architecture",
-  "resume",
-  "contact",
 ] as const;
 
 export const EASING = {

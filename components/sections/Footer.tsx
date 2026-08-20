@@ -15,7 +15,7 @@ export default function Footer() {
         <div>
           <p className="text-[15px] font-bold tracking-tight">Ricky Zaman</p>
           <p className="mt-1 text-[13px] text-muted">
-            Engineering manager in Toronto, ON
+            Engineering manager and product owner. Toronto, ON
           </p>
         </div>
         <nav className="flex flex-wrap items-center gap-x-7 gap-y-3">

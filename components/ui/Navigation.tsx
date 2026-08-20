@@ -6,8 +6,8 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const links = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Travel", href: "#travel" },
+  { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
 ];
 
 /** Centered floating glass pill; collapses to a full-screen menu on mobile. */

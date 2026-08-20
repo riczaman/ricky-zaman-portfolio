@@ -2,9 +2,8 @@ import ClientShell from "@/components/ClientShell";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
-import ToolboxSection from "@/components/sections/ToolboxSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import TravelSection from "@/components/sections/TravelSection";
+import WorkSection from "@/components/sections/WorkSection";
+import SkillsSection from "@/components/sections/SkillsSection";
 import Footer from "@/components/sections/Footer";
 
 export default function Home() {
@@ -13,9 +12,8 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
-      <ToolboxSection />
-      <ProjectsSection />
-      <TravelSection />
+      <WorkSection />
+      <SkillsSection />
       <Footer />
     </ClientShell>
   );

@@ -8,8 +8,8 @@ interface MetadataOptions {
 }
 
 export function createMetadata({
-  title = "Ricky Zaman — Engineering Manager | Cloud Architect | AI Leader | Toronto",
-  description = "Ricky Zaman is an Engineering Manager and technology leader with 7+ years building cloud platforms, AI solutions, and DevSecOps systems for enterprise banking. Based in Toronto, Canada. Open to senior engineering leadership roles at Google, OpenAI, NVIDIA, Microsoft, Meta, and similar.",
+  title = "Ricky Zaman — Engineering Manager and Product Owner, Toronto",
+  description = "Engineering manager and product owner with 7+ years building enterprise platforms at a Top-5 Canadian bank. Leads a team of 9 engineers and owns the procurement technology roadmap, covering enterprise AI, cloud, and automation. Based in Toronto, Canada.",
   path = "/",
 }: MetadataOptions = {}): Metadata {
   const url = `${SITE_URL}${path}`;
